@@ -1,0 +1,14 @@
+# URL rewrite: semua request yang bukan file/folder asli diarahkan ke index.php (front controller)
+Options -Indexes
+RewriteEngine On
+
+# Jika proyek TIDAK berada di root htdocs dan rewrite gagal, aktifkan baris di bawah:
+# RewriteBase /latihan_terstruktur/
+
+# Blokir akses langsung ke folder internal
+RewriteRule ^(config|helpers|pages|templates|database)(/|$) - [F,L]
+
+# Biarkan file statis (assets) diakses langsung
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
